@@ -1,5 +1,4 @@
 def input_error(func):
-    # ловим ошибки ввода чтоб бот не падал
     def inner(*args, **kwargs):
         try:
             return func(*args, **kwargs)
@@ -53,7 +52,6 @@ def main():
     print("Welcome to the assistant bot!")
     while True:
         user_input = input("Enter a command: ")
-        # пустой ввод игнорим
         if not user_input.strip():
             continue
         command, *args = parse_input(user_input)
