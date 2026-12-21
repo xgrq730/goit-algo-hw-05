@@ -1,5 +1,4 @@
 def caching_fibonacci():
-    # кеш живет внутри замыкания
     cache = {}
 
     def fibonacci(n):
