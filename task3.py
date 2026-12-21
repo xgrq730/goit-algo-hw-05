@@ -3,7 +3,6 @@ from collections import Counter
 
 
 def parse_log_line(line: str) -> dict:
-    # дата время уровень и остальное сообщение
     date, time, level, message = line.strip().split(" ", 3)
     return {"date": date, "time": time, "level": level.upper(), "message": message}
 
@@ -17,7 +16,6 @@ def load_logs(file_path: str) -> list:
             try:
                 logs.append(parse_log_line(line))
             except ValueError:
-                # кривую строку просто скипаем
                 print(f"Пропущено некоректний рядок: {line.strip()}")
     return logs
 
@@ -53,7 +51,6 @@ def main():
 
     display_log_counts(count_logs_by_level(logs))
 
-    # если дали уровень то печатаем детали
     if len(sys.argv) > 2:
         level = sys.argv[2].upper()
         print(f"\nДеталі логів для рівня '{level}':")
